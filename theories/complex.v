@@ -348,7 +348,7 @@ rewrite -mulrnDl -[in leLHS]mulr_natl !exprMn ler_pM2l ?exprn_gt0 ?ltr0n //.
 rewrite sqrrD mulrDl !mulrDr -!exprMn addrAC -!addrA lerD2l !addrA.
 rewrite [_ + (b * d) ^+ 2]addrC -addrA lerD2l.
 have: 0 <= (a * d - b * c) ^+ 2 by rewrite sqr_ge0.
-by rewrite sqrrB addrAC subr_ge0 [_ * c]mulrC mulrACA [d * _]mulrC.
+by rewrite sqrrB addrAC subr_ge0 ![_ * (b * _)]mulrACA [d * _]mulrC.
 Qed.
 
 HB.instance Definition _ := Num.IntegralDomain_isNumRing.Build C
