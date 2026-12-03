@@ -1,3 +1,6 @@
+# This file was generated from `meta.yml`, please do not edit manually.
+# Follow the instructions on https://github.com/coq-community/templates to regenerate.
+
 opam-version: "2.0"
 maintainer: "Cyril Cohen <cyril.cohen@inria.fr>"
 version: "dev"
@@ -18,8 +21,9 @@ order theory of real closed field, through quantifier elimination."""
 build: [make "-j%{jobs}%"]
 install: [make "install"]
 depends: [
-  "rocq-core" {>= "9.0"}
-  "rocq-mathcomp-ssreflect" {>= "2.4"}
+  "rocq-core" {>= "9.2"}
+  "rocq-mathcomp-boot" {>= "2.6"}
+  "rocq-mathcomp-order" 
   "rocq-mathcomp-algebra" 
   "rocq-mathcomp-field" 
 ]
