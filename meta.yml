@@ -1,7 +1,7 @@
 fullname: Real closed fields
 shortname: real-closed
 organization: math-comp
-opam_name: coq-mathcomp-real-closed
+opam_name: rocq-mathcomp-real-closed
 community: false
 action: true
 coqdoc: false
@@ -39,21 +39,31 @@ license:
   file: CECILL-B
 
 supported_coq_versions:
-  text: Rocq 9.0 or later
-  opam: '{>= "9.0"}'
+  text: Rocq 9.2 or later
+  opam: '{>= "9.2"}'
 
 tested_coq_opam_versions:
-- version: '2.4.0-rocq-prover-9.0'
+- version: '2.6.0-rocq-prover-9.2'
   repo: 'mathcomp/mathcomp'
+- version: '2.6.0-rocq-prover-9.3'
+  repo: 'mathcomp/mathcomp'
+- version: 'rocq-prover-9.2'
+  repo: 'mathcomp/mathcomp-dev'
+- version: 'rocq-prover-9.3'
+  repo: 'mathcomp/mathcomp-dev'
 - version: 'rocq-prover-dev'
   repo: 'mathcomp/mathcomp-dev'
 
 dependencies:
 - opam:
-    name: rocq-mathcomp-ssreflect
-    version: '{>= "2.4"}'
+    name: rocq-mathcomp-boot
+    version: '{>= "2.6"}'
   description: |-
-    [MathComp ssreflect 2.4 or later](https://math-comp.github.io)
+    [MathComp boot 2.6 or later](https://math-comp.github.io)
+- opam:
+    name: rocq-mathcomp-order
+  description: |-
+    [MathComp order](https://math-comp.github.io)
 - opam:
     name: rocq-mathcomp-algebra
   description: |-

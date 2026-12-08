@@ -24,9 +24,10 @@ order theory of real closed field, through quantifier elimination.
   - Cyril Cohen (initial)
   - Assia Mahboubi (initial)
 - License: [CeCILL-B](CECILL-B)
-- Compatible Rocq/Coq versions: Rocq 9.0 or later
+- Compatible Rocq/Coq versions: Rocq 9.2 or later
 - Additional dependencies:
-  - [MathComp ssreflect 2.4 or later](https://math-comp.github.io)
+  - [MathComp boot 2.6 or later](https://math-comp.github.io)
+  - [MathComp order](https://math-comp.github.io)
   - [MathComp algebra](https://math-comp.github.io)
   - [MathComp field](https://math-comp.github.io)
 - Rocq/Coq namespace: `mathcomp.real_closed`
@@ -40,15 +41,19 @@ The easiest way to install the latest released version of Real closed fields
 is via [OPAM](https://opam.ocaml.org/doc/Install.html):
 
 ```shell
-opam repo add coq-released https://coq.inria.fr/opam/released
-opam install coq-mathcomp-real-closed
+opam repo add rocq-released https://rocq-prover.org/opam/released
+opam install rocq-mathcomp-real-closed
 ```
 
-To instead build and install manually, do:
+To instead build and install manually, you need to make sure that all the
+libraries this development depends on are installed.  The easiest way to do that
+is still to rely on opam:
 
 ``` shell
 git clone https://github.com/math-comp/real-closed.git
 cd real-closed
+opam repo add rocq-released https://rocq-prover.org/opam/released
+opam install --deps-only .
 make   # or make -j <number-of-cores-on-your-machine> 
 make install
 ```
