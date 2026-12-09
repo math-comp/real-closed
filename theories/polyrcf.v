@@ -577,14 +577,14 @@ Qed.
 Hint Resolve derq_gt0 : core.
 
 Lemma lgtr_horner : {in `[a, b] &, forall x y,
-  p.[x] < p.[y] = (sp' * x < sp' * y)}.
+  (p.[x] < p.[y]) = (sp' * x < sp' * y)}.
 Proof.
 move=> x y axb ayb; rewrite /= [in LHS]signpE ![(_ *: q).[_]]hornerZ.
 by case: s; rewrite ?mul1r ?mulN1r ?ltrN2 (ltr_horner derq_gt0).
 Qed.
 
 Lemma lger_horner : {in `[a, b] &, forall x y,
-  p.[x] <= p.[y] = (sp' * x <= sp' * y)}.
+  (p.[x] <= p.[y]) = (sp' * x <= sp' * y)}.
 Proof.
 move=> x y axb ayb; rewrite /= [in LHS]signpE ![(_ *: q).[_]]hornerZ.
 by case: s; rewrite ?mul1r ?mulN1r ?lerN2 (ler_horner derq_gt0).
@@ -884,7 +884,7 @@ Lemma monotonic_rootN (p : {poly R}) (a b : R) :
     {in `]a, b[,  noroot p^`()} ->
   ((roots_on p `]a, b[ [::]) + ({r : R | roots_on p `]a, b[ [:: r]}))%type.
 Proof.
-move=> hp'; case: (ltrP a b); last first => leab.
+move=> hp'; case: (ltrP a b) => leab; last first.
   by left => x; rewrite in_nil itv_ge // -leNgt.
 wlog {hp'} hp'sg: p / forall x, x \in `]a, b[ -> sgr (p^`()).[x] = 1.
   move=> hwlog; move: (mid_in_itvoo leab) (polyrN0_itv hp') => hm /(_ _ _ hm).
