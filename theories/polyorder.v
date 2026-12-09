@@ -91,7 +91,7 @@ apply: negbTE; rewrite -eqp_div_XsubC; apply: contra qn0.
 by move/eqP->; rewrite rootM root_XsubC eqxx orbT.
 Qed.
 
-Lemma root_le_mu p x n : p != 0 -> ('X - x%:P)^+n %| p = (n <= \mu_x p)%N.
+Lemma root_le_mu p x n : p != 0 -> (('X - x%:P)^+n %| p) = (n <= \mu_x p)%N.
 Proof.
 move=> pn0; case: leqP=> hn; last apply/negP=> hp.
   apply: (@dvdp_trans _ (('X - x%:P) ^+ (\mu_x p))); last by rewrite root_mu.

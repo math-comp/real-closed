@@ -1089,10 +1089,10 @@ HB.instance Definition _ := Num.IntegralDomain_isLtReal.Build alg
   add_alg_gt0 mul_alg_gt0 gt0_alg_nlt0 sub_alg_gt0 lt0_alg_total norm_algN
   ge0_norm_alg le_alg_def.
 
-Lemma lt_pi x y : \pi_alg x < \pi y = lt_algcreal x y.
+Lemma lt_pi x y : (\pi_alg x < \pi y) = lt_algcreal x y.
 Proof. by rewrite [_ < _]lt_alg_pi. Qed.
 
-Lemma le_pi x y : \pi_alg x <= \pi y = le_algcreal x y.
+Lemma le_pi x y : (\pi_alg x <= \pi y) = le_algcreal x y.
 Proof. by rewrite [_ <= _]le_alg_pi. Qed.
 
 Lemma norm_pi (x : algcreal) : `|\pi_alg x| = \pi (norm_algcreal x).

@@ -73,7 +73,7 @@ by apply: eqp_gcd; rewrite ?eqp_scale.
 Qed.
 
 (* :TODO: generalize to non idomainTypes and backport to polydiv *)
-Lemma rgcdp_eq0 p q : rgcdp p q == 0 = (p == 0) && (q == 0).
+Lemma rgcdp_eq0 p q : (rgcdp p q == 0) = (p == 0) && (q == 0).
 Proof. by rewrite -eqp0 (eqp_ltrans (eqp_rgcd_gcd _ _)) eqp0 gcdp_eq0. Qed.
 
 (* :TODO: : move in polyorder *)

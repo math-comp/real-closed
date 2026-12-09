@@ -510,7 +510,7 @@ rewrite ImJ_sub mulrCA mulrA mulfVK ?pnatr_eq0 //.
 by rewrite -mulrA ['i%C * _]sqr_i mulrN1 opprB.
 Qed.
 
-Lemma complex_real (a b : R) : a +i* b \is Num.real = (b == 0).
+Lemma complex_real (a b : R) : (a +i* b \is Num.real) = (b == 0).
 Proof.
 rewrite realE; simpc; rewrite [0 == _]eq_sym.
 by have [] := ltrgtP 0 a; rewrite ?(andbF, andbT, orbF, orbb).
